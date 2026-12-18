@@ -137,6 +137,7 @@ Datos verificados al escribir esta wiki (18 de diciembre de 2026, commit `fbafd1
 | API desplegada | `GET https://anuario-api.tailcfa8c2.ts.net/health` → `{"estado":"ok","version":"0.1.0","entorno":"demo","dependencias":{"persistencia":"postgresql","xml":"basex","ffprobe":true}}` |
 | Backend en local | `pytest --cov=app --cov-fail-under=80` → **171 pruebas, 0 fallos, 84,62 % de cobertura** |
 | Cliente de escritorio | `mvnw verify` → **122 pruebas, 0 fallos (5 omitidas), cobertura 84,86 %** (908 de 1070 líneas); `BUILD SUCCESS` |
+| Escritorio en Linux | Clonado y compilado en Ubuntu 26.04 LTS con Temurin 21 → `anuario-desktop-linux.jar` (21 `.so`); arranca con `libgtk-3-0` y `fontconfig` |
 | Capturas del escritorio | `Captura*Test` → 4 pruebas en verde; las imágenes de esta wiki salen de ahí |
 | App Android | `versionName 1.0`, `minSdk 26`, `targetSdk 37`; 40 pruebas JVM y 13 instrumentadas (no ejecutadas al escribir la wiki) |
 | Sala 3D | Unity **6000.3.24f1**; escena `ZonaPrincipal.unity` |
