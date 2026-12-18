@@ -1,4 +1,4 @@
-# 15 · Modelo UML
+# Anexo B · Diagramas UML
 
 Diagramas del sistema en Mermaid (GitHub los renderiza directamente).
 
@@ -594,4 +594,4 @@ Versiones en imagen entregadas con el contrato técnico:
 
 ## Siguiente paso
 
-- [Volver al índice](Home)
+- [Volver al inicio](Home)

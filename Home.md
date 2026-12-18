@@ -1,14 +1,6 @@
 # Anuario Digital de Hogwarts · Wiki del proyecto
 
-Bienvenido a la wiki de **CodeForge**, el proyecto del **Reto 3**: el **Anuario Digital de Hogwarts**. Equipo: **Alain, Aitor y Koldo**.
-
-Aquí está todo lo necesario para **instalar, arrancar y usar cada apartado** del repositorio siguiendo pasos concretos, con el resultado que debes ver en cada uno. Si sigues las páginas en orden, puedes replicar el proyecto completo en otro ordenador.
-
-> Las capturas y los diagramas del contrato están en `img/`. Los diagramas en Mermaid se dibujan directamente en GitHub.
-
----
-
-## Cómo está montado el proyecto
+Wiki del **Reto 3** del equipo **CodeForge**: un sistema que importa personajes de la API pública PotterDB, los normaliza y los guarda en un backend propio, y tres clientes —escritorio JavaFX, app Android y sala 3D en Unity— que los consultan y editan sobre los mismos datos.
 
 ```mermaid
 flowchart LR
@@ -43,92 +35,44 @@ flowchart LR
     API -. "caché .anu" .-> AND
 ```
 
-Detalle de capas, recorrido del dato y secuencias: [14 · Arquitectura](14-Arquitectura). Diagramas UML: [15 · Modelo UML](15-Modelo-UML).
+---
+
+## Contenido
+
+| # | Apartado | Qué encontrarás |
+|---|---|---|
+| 1 | [Descripción del proyecto](1-Descripcion-del-proyecto) | Qué problema resuelve el sistema y su objetivo |
+| 2 | [Arquitectura del sistema](2-Arquitectura-del-sistema) | Esquema general, explicación de cada parte y justificación de las decisiones técnicas |
+| 3 | [Modelo de datos](3-Modelo-de-datos) | Entidades, relaciones y qué datos se almacenan y cuáles se calculan |
+| 4 | [Backend](4-Backend) | Endpoints principales, flujo de funcionamiento, validaciones, eventos y métricas |
+| 5 | [Persistencia de datos](5-Persistencia-de-datos) | Bases de datos utilizadas, cómo se guardan y recuperan los datos y por qué |
+| 6 | [Ejecución del proyecto](6-Ejecucion-del-proyecto) | Requisitos, puesta en marcha desde cero y pasos para probarlo |
+| 7 | [Demo funcional](7-Demo-funcional) | Explicación del funcionamiento, casos de uso y guion de la demo |
+| 8 | [Problemas y mejoras](8-Problemas-y-mejoras) | Dificultades encontradas y qué mejoraríamos |
+| 9 | [Conclusión](9-Conclusion) | Qué hemos aprendido y valoración técnica |
+
+**Guías detalladas**
+
+- Instalación: [6.1 Requisitos](6.1-Requisitos) · [6.2 Servidor](6.2-Instalacion-servidor) · [6.3 Escritorio (Windows y Linux)](6.3-Instalacion-escritorio) · [6.4 Android](6.4-Instalacion-android) · [6.5 Unity](6.5-Instalacion-unity) · [6.6 Verificación](6.6-Verificacion) · [6.7 Personalizar](6.7-Personalizar-servidor-y-cuentas)
+- Uso: [7.1 API](7.1-Uso-API) · [7.2 Escritorio](7.2-Uso-escritorio) · [7.3 Android](7.3-Uso-android) · [7.4 Unity](7.4-Uso-unity)
+- Soporte: [8.1 Problemas frecuentes](8.1-Problemas-frecuentes)
+- Anexos: [A · Flujo de trabajo y CI](Anexo-A-Flujo-de-trabajo-y-CI) · [B · Diagramas UML](Anexo-B-Diagramas-UML)
 
 ---
 
-## 1. Qué compone el proyecto
+## Empezar rápido
 
-Un backend propio importa los personajes de la API pública [PotterDB](https://potterdb.com/), los normaliza y los guarda en cinco formatos (JSON de origen, PostgreSQL, XML en BaseX, CSV y un binario MessagePack). Tres clientes los consultan y los editan:
+```bash
+git clone https://github.com/dm2-ethazi/Reto3-CodeForge.git
+cd Reto3-CodeForge/backend && cp .env.example .env && docker compose up -d --build
+curl http://127.0.0.1:8000/health
+```
 
-| Apartado | Carpeta | Tecnología | ¿Usa la API? | Qué hace |
-|---|---|---|---|---|
-| Servidor / API | `backend/` | Python 3.12 + FastAPI + PostgreSQL 16 + BaseX + Docker | — | Importa, normaliza y valida; guarda fichas, XML editorial y medios; genera CSV, caché `.anu` e informes |
-| Cliente de escritorio | `desktop/` | Java 21 + JavaFX 21 + JasperReports | Sí, HTTP + JWT | Puesto de trabajo: CRUD, importación, revisión, editorial XML, PDF, CSV, caché |
-| App Android | `android/CodeForge/` | Kotlin + CameraX + Retrofit | Sí, HTTP + JWT | Autorretrato, vídeo ≤ 60 s, lugar muggle por GPS y consulta sin conexión |
-| Sala 3D | `unity/` | Unity 6.3 (6000.3.24f1) + C# + URP | Sí, solo lectura | Sala en primera persona con retratos que muestran la ficha de la API, NPCs y hechizos |
-| Calidad | `.github/workflows/` | GitHub Actions | No | Tests y cobertura mínima del 80 % del backend y del escritorio |
-
-La regla de oro del proyecto: **ningún cliente habla con PostgreSQL, BaseX ni PotterDB**. Todo pasa por la API, que decide permisos, valida y elige dónde leer y escribir. Así, una foto subida desde el móvil se ve al instante en el escritorio y en la sala 3D.
-
-| Escritorio · Anuario | Escritorio · Edición |
-|---|---|
-| ![Ventana principal del anuario](img/escritorio-anuario.png) | ![Formulario de edición de ficha](img/escritorio-editor-ficha.png) |
-| Filtros, listado y expediente | Solo se envía lo que cambia |
-
-Más capturas: [07 · Uso del escritorio](07-Uso-escritorio).
+Los tres clientes apuntan por defecto a la API desplegada (`https://anuario-api.tailcfa8c2.ts.net/api/v1`). Pasos completos en [6 · Ejecución del proyecto](6-Ejecucion-del-proyecto).
 
 ---
 
-## 2. Ruta recomendada (primer día)
-
-Sigue este orden. Cada paso enlaza a su página con los comandos exactos.
-
-| # | Paso | Página | Tiempo orientativo |
-|---|---|---|---|
-| 1 | Instalar las herramientas y comprobar versiones | [01 · Requisitos](01-Requisitos) | 20–60 min (descargas) |
-| 2 | Levantar el servidor con Docker y cargar personajes | [02 · Instalación del servidor](02-Instalacion-servidor) | 10–15 min |
-| 3 | Compilar y abrir el cliente de escritorio | [03 · Instalación del escritorio](03-Instalacion-escritorio) | 10 min |
-| 4 | Compilar e instalar la app Android | [04 · Instalación de Android](04-Instalacion-android) | 20–30 min |
-| 5 | Abrir la sala 3D en Unity y generar el ejecutable | [05 · Instalación de Unity](05-Instalacion-unity) | 20–40 min |
-| 6 | Recorrer la demo de extremo a extremo | [10 · Verificación y demo](10-Verificacion-y-demo) | 15 min |
-
-**Si solo quieres ver algo funcionando ya:** la API desplegada responde en `https://anuario-api.tailcfa8c2.ts.net/health` y los tres clientes ya apuntan a ella por defecto. Puedes saltar a [03 · Instalación del escritorio](03-Instalacion-escritorio).
-
----
-
-## 3. Índice completo
-
-### Instalación
-
-- [01 · Requisitos y comprobación del entorno](01-Requisitos)
-- [02 · Instalación del servidor (API)](02-Instalacion-servidor)
-- [03 · Instalación del cliente de escritorio](03-Instalacion-escritorio)
-- [04 · Instalación de la app Android](04-Instalacion-android)
-- [05 · Instalación de la sala 3D (Unity)](05-Instalacion-unity)
-
-### Uso
-
-- [06 · Uso de la API (servidor)](06-Uso-servidor)
-- [07 · Uso del cliente de escritorio](07-Uso-escritorio)
-- [08 · Uso de la app Android](08-Uso-android)
-- [09 · Uso de la sala 3D (Unity)](09-Uso-unity)
-
-### Verificación, soporte y mantenimiento
-
-- [10 · Verificación y guion de la demo](10-Verificacion-y-demo)
-- [11 · Problemas frecuentes](11-Problemas-frecuentes)
-- [12 · Personalizar el servidor y las cuentas](12-Personalizar-servidor-y-cuentas)
-- [13 · Flujo de trabajo y CI](13-Flujo-de-trabajo-y-CI)
-
-### Diseño
-
-- [14 · Arquitectura](14-Arquitectura) — capas, recorrido del dato, roles y diagramas de secuencia
-- [15 · Modelo UML](15-Modelo-UML) — despliegue, dominio, entidad-relación, clases de cada apartado y casos de uso
-
-### Documentación original del repositorio
-
-La wiki resume y ordena estos manuales; si algo no aparece aquí, la fuente es:
-
-- `README.MD` (raíz) — visión general, diagrama y puesta en marcha.
-- `backend/README.md` — API, capas, modelo objeto-relacional, variables y endpoints.
-- `desktop/README.md` — cliente JavaFX, manual de uso, diseño y accesibilidad.
-- `android/CodeForge/README.md` — app Android, servidor, sin conexión y pruebas.
-- `unity/README.md` — sala 3D, hechizos, menús y controles.
-
----
-
-## 4. Estado comprobado
+## Estado comprobado
 
 Datos verificados al escribir esta wiki (18 de diciembre de 2026, commit `fbafd1b`, igual en `main` y `Develop`):
 
@@ -142,23 +86,12 @@ Datos verificados al escribir esta wiki (18 de diciembre de 2026, commit `fbafd1
 | App Android | `versionName 1.0`, `minSdk 26`, `targetSdk 37`; 40 pruebas JVM y 13 instrumentadas (no ejecutadas al escribir la wiki) |
 | Sala 3D | Unity **6000.3.24f1**; escena `ZonaPrincipal.unity` |
 
-> Los ejecutables (`desktop/target/`, APK, builds de Unity) **no se versionan**: se regeneran con las instrucciones de esta wiki.
 
 ---
 
-## 5. Convenciones de esta wiki
+## Convenciones
 
-- Los comandos están en **PowerShell** salvo que se indique `Linux/macOS`.
-- Sustituye lo que va entre `<>`: `<IP_DEL_PC>`, `<id>`, `<ruta-del-repositorio>`.
-- Cada paso termina con una **comprobación** (✅) que dice qué debes ver. Si no lo ves, ve a [Problemas frecuentes](11-Problemas-frecuentes) antes de continuar.
-- Las rutas de la API se escriben relativas a `/api/v1` salvo `/health`.
-
----
-
-## 6. Seguridad: lo que nunca se publica
-
-- El **secreto JWT** y las **claves de las cuentas** viven solo en `backend/.env`, que no se versiona. En el repositorio solo está `.env.example`.
-- Las cuentas de la demo (`admin@anuario.local`, `auror@anuario.local`) son **públicas**: cámbialas antes de exponer el servidor ([12](12-Personalizar-servidor-y-cuentas)).
-- Las contraseñas se guardan con **Argon2id** y los logs enmascaran `authorization`, `clave` y `token` (un test lo comprueba).
-- El escritorio **no** guarda ni contraseña ni token en disco; Android guarda el token **cifrado** con Android Keystore.
-- La app Android permite HTTP en claro para la red local de la demo. Fuera de ella, usa HTTPS.
+- Comandos en **PowerShell** para Windows y **bash** para Linux/macOS; cuando difieren se dan los dos.
+- Lo que va entre `<>` se sustituye: `<IP_DEL_PC>`, `<id>`.
+- Cada paso de las guías termina con una comprobación ✅.
+- Las capturas y los diagramas del contrato están en `img/`; los diagramas Mermaid se dibujan directamente en GitHub.

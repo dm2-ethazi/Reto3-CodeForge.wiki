@@ -1,4 +1,4 @@
-# 13 · Flujo de trabajo y CI
+# Anexo A · Flujo de trabajo y CI
 
 ---
 
@@ -147,4 +147,4 @@ cd ..\android\CodeForge
 - [ ] El mensaje sigue `tipo(apartado): descripción`.
 - [ ] Si cambia el contrato de la API, se actualizan los clientes **y** esta wiki.
 
-[Volver al índice](Home)
+[Volver al inicio](Home)

@@ -1,24 +1,30 @@
-**[Anuario Digital de Hogwarts](Home)**
+**[🏰 Anuario Digital de Hogwarts](Home)**
 
-**Instalación**
-- [01 · Requisitos](01-Requisitos)
-- [02 · Servidor](02-Instalacion-servidor)
-- [03 · Escritorio](03-Instalacion-escritorio)
-- [04 · Android](04-Instalacion-android)
-- [05 · Unity](05-Instalacion-unity)
+**Índice**
 
-**Uso**
-- [06 · API](06-Uso-servidor)
-- [07 · Escritorio](07-Uso-escritorio)
-- [08 · Android](08-Uso-android)
-- [09 · Unity](09-Uso-unity)
+1. [Descripción del proyecto](1-Descripcion-del-proyecto)
+2. [Arquitectura del sistema](2-Arquitectura-del-sistema)
+3. [Modelo de datos](3-Modelo-de-datos)
+4. [Backend](4-Backend)
+5. [Persistencia de datos](5-Persistencia-de-datos)
+6. [Ejecución del proyecto](6-Ejecucion-del-proyecto)
+   - [6.1 Requisitos](6.1-Requisitos)
+   - [6.2 Servidor](6.2-Instalacion-servidor)
+   - [6.3 Escritorio (Windows y Linux)](6.3-Instalacion-escritorio)
+   - [6.4 Android](6.4-Instalacion-android)
+   - [6.5 Unity](6.5-Instalacion-unity)
+   - [6.6 Verificación](6.6-Verificacion)
+   - [6.7 Personalizar](6.7-Personalizar-servidor-y-cuentas)
+7. [Demo funcional](7-Demo-funcional)
+   - [7.1 Uso de la API](7.1-Uso-API)
+   - [7.2 Uso del escritorio](7.2-Uso-escritorio)
+   - [7.3 Uso de Android](7.3-Uso-android)
+   - [7.4 Uso de Unity](7.4-Uso-unity)
+8. [Problemas y mejoras](8-Problemas-y-mejoras)
+   - [8.1 Problemas frecuentes](8.1-Problemas-frecuentes)
+9. [Conclusión](9-Conclusion)
 
-**Soporte**
-- [10 · Verificación y demo](10-Verificacion-y-demo)
-- [11 · Problemas frecuentes](11-Problemas-frecuentes)
-- [12 · Personalizar](12-Personalizar-servidor-y-cuentas)
-- [13 · Flujo y CI](13-Flujo-de-trabajo-y-CI)
+**Anexos**
 
-**Diseño**
-- [14 · Arquitectura](14-Arquitectura)
-- [15 · Modelo UML](15-Modelo-UML)
+- [A · Flujo de trabajo y CI](Anexo-A-Flujo-de-trabajo-y-CI)
+- [B · Diagramas UML](Anexo-B-Diagramas-UML)
