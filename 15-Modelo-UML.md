@@ -1,4 +1,4 @@
-# Modelo UML
+# 15 · Modelo UML
 
 Diagramas del sistema en Mermaid (GitHub los renderiza directamente).
 
@@ -577,3 +577,21 @@ flowchart LR
     A -. hereda .-> V
     AD -. hereda .-> A
 ```
+
+## 9. Diagramas del contrato
+
+Versiones en imagen entregadas con el contrato técnico:
+
+| Casos de uso | Despliegue |
+|---|---|
+| ![Casos de uso](img/03-casos-uso.png) | ![Despliegue](img/02-despliegue.png) |
+
+| Clases del dominio | Modelo PostgreSQL |
+|---|---|
+| ![Clases del dominio](img/04-clases-dominio.png) | ![Modelo PostgreSQL](img/05-modelo-postgresql.png) |
+
+---
+
+## Siguiente paso
+
+- [Volver al índice](Home)

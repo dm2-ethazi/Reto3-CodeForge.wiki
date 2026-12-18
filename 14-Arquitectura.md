@@ -1,4 +1,4 @@
-# Arquitectura
+# 14 · Arquitectura
 
 El sistema sigue una arquitectura **cliente-servidor con un único backend**. El backend es
 el núcleo con toda la lógica y el acceso a datos; los tres clientes son "caras" distintas
@@ -150,4 +150,25 @@ sequenceDiagram
 - Logs: structlog en JSON por consola y `datos/logs/backend.log` (rotación diaria, 30 días,
   credenciales enmascaradas). Android escribe `files/logs/codeforge.log` (512 KiB + rotación).
 
-Ver también: [[Modelo UML]] · [[Backend API]]
+
+## Diagramas del contrato
+
+| Arquitectura general | Recorrido del dato |
+|---|---|
+| ![Arquitectura general](img/01-arquitectura-general.png) | ![Flujo del dato](img/09-flujo-dato.png) |
+
+| Secuencia de ingesta desde PotterDB |
+|---|
+| ![Secuencia de ingesta](img/06-secuencia-ingesta.png) |
+
+Paleta común de los tres clientes:
+
+![Paleta del contrato](img/11-paleta.png)
+
+---
+
+## Siguiente paso
+
+- [15 · Modelo UML](15-Modelo-UML)
+
+[Volver al índice](Home)
