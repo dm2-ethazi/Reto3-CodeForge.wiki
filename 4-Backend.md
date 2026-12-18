@@ -162,7 +162,7 @@ backend/app/
   repos/           base (Protocol), postgres, basex, memoria, medios
 ```
 
-Diagrama de clases: [Anexo B](Anexo-B-Diagramas-UML#4-clases-del-backend-servicios-y-repositorios).
+UML completo del servidor (paquetes, clases, secuencia y estados): [Anexo B.1 · UML del backend](Anexo-B1-UML-Backend).
 
 ---
 

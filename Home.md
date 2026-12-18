@@ -56,7 +56,7 @@ flowchart LR
 - Instalación: [6.1 Requisitos](6.1-Requisitos) · [6.2 Servidor](6.2-Instalacion-servidor) · [6.3 Escritorio (Windows y Linux)](6.3-Instalacion-escritorio) · [6.4 Android](6.4-Instalacion-android) · [6.5 Unity](6.5-Instalacion-unity) · [6.6 Verificación](6.6-Verificacion) · [6.7 Personalizar](6.7-Personalizar-servidor-y-cuentas)
 - Uso: [7.1 API](7.1-Uso-API) · [7.2 Escritorio](7.2-Uso-escritorio) · [7.3 Android](7.3-Uso-android) · [7.4 Unity](7.4-Uso-unity)
 - Soporte: [8.1 Problemas frecuentes](8.1-Problemas-frecuentes)
-- Anexos: [A · Flujo de trabajo y CI](Anexo-A-Flujo-de-trabajo-y-CI) · [B · Diagramas UML](Anexo-B-Diagramas-UML)
+- Anexos: [A · Flujo de trabajo y CI](Anexo-A-Flujo-de-trabajo-y-CI) · [B · Diagramas UML](Anexo-B-Diagramas-UML) ([B.1 Backend](Anexo-B1-UML-Backend) · [B.2 Escritorio](Anexo-B2-UML-Escritorio) · [B.3 Android](Anexo-B3-UML-Android) · [B.4 Unity](Anexo-B4-UML-Unity))
 
 ---
 

@@ -28,3 +28,7 @@
 
 - [A · Flujo de trabajo y CI](Anexo-A-Flujo-de-trabajo-y-CI)
 - [B · Diagramas UML](Anexo-B-Diagramas-UML)
+   - [B.1 Backend](Anexo-B1-UML-Backend)
+   - [B.2 Escritorio](Anexo-B2-UML-Escritorio)
+   - [B.3 Android](Anexo-B3-UML-Android)
+   - [B.4 Unity](Anexo-B4-UML-Unity)
