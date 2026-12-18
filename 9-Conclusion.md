@@ -8,18 +8,6 @@
 - Que **cada dato debe tener un solo dueño**. Duplicar el personaje en dos bases parecía sencillo y el feedback del cliente nos enseñó por qué no lo es.
 - A elegir el almacén por el tipo de dato: **objeto-relacional** para hechos que hay que validar y filtrar, **XML nativo** para texto jerárquico, **ficheros por hash** para binarios y **MessagePack** para una caché portable.
 
-**Datos reales**
-
-- Los datos de una API pública **nunca vienen limpios**. Normalizar con reglas explícitas y dejar lo dudoso a una persona es mejor que bloquear o inventar.
-- La **procedencia** importa: guardar el JSON de origen y qué campos se editaron permite reimportar sin perder trabajo y migrar el esquema sin volver a consultar el origen.
-
-**Ingeniería**
-
-- **Contrato primero**: el OpenAPI generado por FastAPI fue la referencia común para el escritorio, Android y Unity.
-- **Pruebas como red de seguridad**: con repositorios en memoria, la suite del backend corre en segundos sin bases de datos, y el umbral del 80 % en el CI nos avisó de cambios sin probar.
-- **Reproducibilidad**: Docker Compose y los wrappers (`mvnw`, `gradlew`) hacen que el proyecto arranque igual en cualquier equipo, y las migraciones permiten actualizar un servidor con datos sin borrarlo.
-- **Seguridad desde el principio**: secretos fuera del repositorio, Argon2id, JWT con rol y logs que enmascaran credenciales (y un test que lo comprueba).
-- **Trabajo en equipo con Git**: ramas por apartado, Pull Requests a `Develop` y commits con formato `tipo(apartado)`.
 
 **Cada cliente**
 
